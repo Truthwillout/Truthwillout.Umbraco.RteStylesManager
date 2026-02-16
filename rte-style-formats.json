@@ -3,6 +3,12 @@
     "title": "Headers",
     "items": [
       {
+        "title": "Rando",
+        "block": "h2",
+        "classes": "beige-heading",
+        "color": "#fee6b4"
+      },
+      {
         "title": "Heading 2 ",
         "block": "h2",
         "classes": null,

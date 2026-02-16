@@ -11,6 +11,10 @@
     <Content Remove="Truthwillout.Umbraco.RteStylesManager\**" />
     <EmbeddedResource Remove="Truthwillout.Umbraco.RteStylesManager\**" />
     <None Remove="Truthwillout.Umbraco.RteStylesManager\**" />
+    <Compile Remove="NuGet\**" />
+    <Content Remove="NuGet\**" />
+    <EmbeddedResource Remove="NuGet\**" />
+    <None Remove="NuGet\**" />
   </ItemGroup>
 
   <ItemGroup>

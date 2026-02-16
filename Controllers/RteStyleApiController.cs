@@ -1,4 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+using Microsoft.AspNetCore.Hosting;
 using Umbraco.Cms.Web.BackOffice.Controllers;
 using Umbraco.Cms.Web.Common.Attributes;
 using System.Text.Json;
@@ -65,10 +68,12 @@ namespace Truthwillout.Controllers
                 var configPath = Path.Combine(_webHostEnvironment.ContentRootPath, "rte-style-formats.json");
                 var stylesPath = Path.Combine(_webHostEnvironment.WebRootPath, "css", "styles.css");
                 var rtfStylesPath = Path.Combine(_webHostEnvironment.WebRootPath, "css", "rtfstyles.css");
+                var frontendStylesPath = Path.Combine(_webHostEnvironment.WebRootPath, "css", "rteFrontendStyles.css");
+                var backofficeStylesPath = Path.Combine(_webHostEnvironment.WebRootPath, "css", "rteBackofficeStyles.css");
 
                 // Serialize and save JSON
-                var options = new JsonSerializerOptions 
-                { 
+                var options = new JsonSerializerOptions
+                {
                     WriteIndented = true,
                     PropertyNamingPolicy = JsonNamingPolicy.CamelCase
                 };
@@ -79,11 +84,14 @@ namespace Truthwillout.Controllers
                 var css = GenerateCss(config);
                 System.IO.File.WriteAllText(stylesPath, css);
                 System.IO.File.WriteAllText(rtfStylesPath, css);
+                System.IO.File.WriteAllText(frontendStylesPath, css);
+                System.IO.File.WriteAllText(backofficeStylesPath, css);
 
                 // Update in-memory configuration
                 var obj = JsonSerializer.Deserialize<object>(jsonContent);
                 var jsonString = JsonSerializer.Serialize(obj, new JsonSerializerOptions { WriteIndented = false });
                 _configuration["Umbraco:CMS:RichTextEditor:CustomConfig:style_formats"] = jsonString;
+                _configuration["Umbraco:CMS:RichTextEditor:CustomConfig:content_css"] = "/css/rteBackofficeStyles.css";
 
                 return Ok(new { message = "Configuration saved successfully" });
             }
