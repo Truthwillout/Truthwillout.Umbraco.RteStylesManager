@@ -1,0 +1,21 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <richTextStyleEditorTruthwilloutUmbracoContentFilesPath>$(MSBuildThisFileDirectory)..\App_Plugins\richTextStyleEditor.Truthwillout.Umbraco\**\*.*</richTextStyleEditorTruthwilloutUmbracoContentFilesPath>
+  </PropertyGroup>
+
+  <Target Name="CopyrichTextStyleEditorTruthwilloutUmbracoAssets" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <richTextStyleEditorTruthwilloutUmbracoContentFiles Include="$(richTextStyleEditorTruthwilloutUmbracoContentFilesPath)" />
+    </ItemGroup>
+    <Message Text="Copying richTextStyleEditor.Truthwillout.Umbraco files: $(richTextStyleEditorTruthwilloutUmbracoContentFilesPath) - #@(richTextStyleEditorTruthwilloutUmbracoContentFiles->Count()) files" Importance="high" />
+    <Copy SourceFiles="@(richTextStyleEditorTruthwilloutUmbracoContentFiles)" DestinationFiles="@(richTextStyleEditorTruthwilloutUmbracoContentFiles->'$(MSBuildProjectDirectory)\App_Plugins\richTextStyleEditor.Truthwillout.Umbraco\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="ClearrichTextStyleEditorTruthwilloutUmbracoAssets" BeforeTargets="Clean">
+    <ItemGroup>
+      <richTextStyleEditorTruthwilloutUmbracoDir Include="$(MSBuildProjectDirectory)\App_Plugins\richTextStyleEditor.Truthwillout.Umbraco\" />
+    </ItemGroup>
+    <Message Text="Clear old richTextStyleEditor.Truthwillout.Umbraco data" Importance="high" />
+    <RemoveDir Directories="@(richTextStyleEditorTruthwilloutUmbracoDir)" />
+  </Target>
+</Project>
